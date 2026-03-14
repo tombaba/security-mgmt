@@ -6,7 +6,7 @@ const CATEGORIES = [
   { id: "threat_vuln", name: "脅威・脆弱性", icon: "⚠️", color: "#FF6B6B" },
   { id: "crypto_auth", name: "暗号化・認証技術", icon: "🔑", color: "#00C9A7" },
   { id: "network_sec", name: "ネットワークセキュリティ", icon: "🌐", color: "#3B82F6" },
-  { id: "management", name: "セキュリティ管理・リスク", icon: "📋", color: "#F59E0B" },
+  { id: "management", name: "セキュリティ管理・リスク", icon: "📋", color: "#b45309" },
   { id: "law_standard", name: "法律・規格・制度", icon: "⚖️", color: "#EC4899" },
   { id: "incident", name: "インシデント対応", icon: "🚨", color: "#FF4757" },
   { id: "system_sec", name: "システム・物理セキュリティ", icon: "🖥️", color: "#A855F7" },
@@ -297,14 +297,14 @@ export default function App() {
   const styles = {
     app: {
       minHeight: "100vh",
-      background: "linear-gradient(135deg, #0a0a1a 0%, #0d1530 50%, #0a1a0f 100%)",
-      color: "#e8f0fe",
+      background: "#f5f5f5",
+      color: "#111111",
       fontFamily: "'Noto Sans JP', 'Inter', sans-serif",
       padding: "0",
     },
     header: {
-      background: "rgba(255,255,255,0.03)",
-      borderBottom: "1px solid rgba(100,200,255,0.15)",
+      background: "#ffffff",
+      borderBottom: "2px solid #e0e0e0",
       padding: "14px 20px",
       display: "flex",
       alignItems: "center",
@@ -312,42 +312,41 @@ export default function App() {
       position: "sticky",
       top: 0,
       zIndex: 100,
-      backdropFilter: "blur(10px)",
+      boxShadow: "0 2px 4px rgba(0,0,0,0.08)",
     },
     logo: {
       fontSize: "18px",
       fontWeight: "800",
-      background: "linear-gradient(90deg, #64c8ff, #00ff9d)",
-      WebkitBackgroundClip: "text",
-      WebkitTextFillColor: "transparent",
+      color: "#1a1a1a",
       letterSpacing: "0.05em",
     },
     container: { maxWidth: "700px", margin: "0 auto", padding: "20px 16px" },
     card: {
-      background: "rgba(255,255,255,0.04)",
-      border: "1px solid rgba(100,200,255,0.12)",
-      borderRadius: "16px",
+      background: "#ffffff",
+      border: "1px solid #e0e0e0",
+      borderRadius: "12px",
       padding: "20px",
       marginBottom: "16px",
+      boxShadow: "0 1px 4px rgba(0,0,0,0.06)",
     },
     sectionTitle: {
       fontSize: "13px",
       fontWeight: "700",
-      color: "#64c8ff",
-      letterSpacing: "0.12em",
+      color: "#555555",
+      letterSpacing: "0.08em",
       textTransform: "uppercase",
       marginBottom: "16px",
     },
     progressBar: {
       height: "8px",
-      background: "rgba(255,255,255,0.08)",
+      background: "#e0e0e0",
       borderRadius: "4px",
       overflow: "hidden",
     },
     progressFill: (pct, color) => ({
       height: "100%",
       width: `${pct}%`,
-      background: `linear-gradient(90deg, ${color}, ${color}aa)`,
+      background: color,
       borderRadius: "4px",
       transition: "width 0.6s ease",
     }),
@@ -356,8 +355,8 @@ export default function App() {
       alignItems: "center",
       gap: "14px",
       padding: "14px 16px",
-      background: `rgba(${hexToRgb(color)}, 0.06)`,
-      border: `1px solid rgba(${hexToRgb(color)}, 0.2)`,
+      background: "#ffffff",
+      border: `2px solid ${color}`,
       borderRadius: "12px",
       marginBottom: "10px",
       cursor: "pointer",
@@ -372,17 +371,17 @@ export default function App() {
       fontSize: "14px",
       transition: "all 0.2s",
       ...(variant === "primary" ? {
-        background: "linear-gradient(135deg, #1a7aff, #00c9a7)",
+        background: "#1a7aff",
         color: "#fff",
       } : variant === "secondary" ? {
-        background: "rgba(255,255,255,0.08)",
-        color: "#cce4ff",
-        border: "1px solid rgba(255,255,255,0.15)",
+        background: "#f0f0f0",
+        color: "#333333",
+        border: "1px solid #cccccc",
       } : variant === "danger" ? {
-        background: "linear-gradient(135deg, #ff4757, #ff6b9d)",
+        background: "#cc0000",
         color: "#fff",
       } : {
-        background: "linear-gradient(135deg, #00c9a7, #1a7aff)",
+        background: "linear-gradient(135deg, #00875a, #1a7aff)",
         color: "#fff",
       }),
     }),
@@ -401,21 +400,21 @@ export default function App() {
       fontSize: "14px",
       lineHeight: "1.5",
       ...(state === "selected" ? {
-        background: "rgba(26,122,255,0.15)",
+        background: "#e8f0ff",
         borderColor: "#1a7aff",
-        color: "#fff",
+        color: "#111111",
       } : state === "correct" ? {
-        background: "rgba(0,201,167,0.15)",
-        borderColor: "#00c9a7",
-        color: "#fff",
+        background: "#e6f9f4",
+        borderColor: "#00a87a",
+        color: "#111111",
       } : state === "wrong" ? {
-        background: "rgba(255,71,87,0.12)",
-        borderColor: "#ff4757",
-        color: "#ffcdd2",
+        background: "#fff0f0",
+        borderColor: "#cc0000",
+        color: "#111111",
       } : {
-        background: "rgba(255,255,255,0.04)",
-        borderColor: "rgba(255,255,255,0.1)",
-        color: "#cce4ff",
+        background: "#ffffff",
+        borderColor: "#cccccc",
+        color: "#111111",
       }),
     }),
   };
@@ -436,7 +435,7 @@ export default function App() {
       <div style={styles.app}>
         <div style={styles.header}>
           <div style={styles.logo}>🔐 セキュリティマネジメント</div>
-          <div style={{ fontSize: "12px", color: "#64c8ff" }}>
+          <div style={{ fontSize: "12px", color: "#1a7aff" }}>
             {stats.correct}/{stats.total} 正解
           </div>
         </div>
@@ -445,15 +444,15 @@ export default function App() {
           <div style={styles.card}>
             <div style={styles.sectionTitle}>総合進捗</div>
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "10px" }}>
-              <span style={{ fontSize: "13px", color: "#aac4e8" }}>正解率</span>
-              <span style={{ fontWeight: "800", fontSize: "22px", background: "linear-gradient(90deg, #64c8ff, #00ff9d)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+              <span style={{ fontSize: "13px", color: "#555555" }}>正解率</span>
+              <span style={{ fontWeight: "800", fontSize: "22px", background: "linear-gradient(90deg, #1a7aff, #00ff9d)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
                 {pct}%
               </span>
             </div>
             <div style={styles.progressBar}>
               <div style={styles.progressFill(pct, "#1a7aff")} />
             </div>
-            <div style={{ display: "flex", justifyContent: "space-between", marginTop: "8px", fontSize: "12px", color: "#6a90b8" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", marginTop: "8px", fontSize: "12px", color: "#888888" }}>
               <span>回答済み: {stats.answered}/{stats.total}</span>
               <span>正解: {stats.correct}問</span>
             </div>
@@ -487,12 +486,12 @@ export default function App() {
             <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
               <span style={{ fontSize: "28px" }}>🎲</span>
               <div style={{ flex: 1 }}>
-                <div style={{ fontWeight: "800", fontSize: "15px", color: "#F59E0B" }}>ランダムモード</div>
-                <div style={{ fontSize: "12px", color: "#8a7a5a", marginTop: "2px" }}>
+                <div style={{ fontWeight: "800", fontSize: "15px", color: "#b45309" }}>ランダムモード</div>
+                <div style={{ fontSize: "12px", color: "#78716c", marginTop: "2px" }}>
                   全カテゴリから出題・正解率が低い問題を優先
                 </div>
               </div>
-              <span style={{ fontSize: "20px", color: "#F59E0B" }}>›</span>
+              <span style={{ fontSize: "20px", color: "#b45309" }}>›</span>
             </div>
           </div>
 
@@ -517,8 +516,8 @@ export default function App() {
                 >
                   <span style={{ fontSize: "22px" }}>{cat.icon}</span>
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontWeight: "700", fontSize: "14px", color: "#e8f0fe" }}>{cat.name}</div>
-                    <div style={{ fontSize: "11px", color: "#5a7a9a", marginTop: "2px" }}>
+                    <div style={{ fontWeight: "700", fontSize: "14px", color: "#111111" }}>{cat.name}</div>
+                    <div style={{ fontSize: "11px", color: "#888888", marginTop: "2px" }}>
                       {s.total}問 · 正解{s.correct}問
                       {wrongCount > 0 && <span style={{ color: "#ff6b6b", marginLeft: "8px" }}>✗{wrongCount}問</span>}
                     </div>
@@ -564,7 +563,7 @@ export default function App() {
             ← ホーム
           </button>
           <div style={styles.logo}>{cat?.icon} {cat?.name}</div>
-          <div style={{ fontSize: "12px", color: "#64c8ff" }}>
+          <div style={{ fontSize: "12px", color: "#1a7aff" }}>
             {getCategoryStats(selectedCategory).correct}/{getCategoryStats(selectedCategory).total}
           </div>
         </div>
@@ -583,7 +582,7 @@ export default function App() {
           })()}
 
           {qs.length === 0 && (
-            <div style={{ ...styles.card, textAlign: "center", color: "#64c8ff" }}>
+            <div style={{ ...styles.card, textAlign: "center", color: "#1a7aff" }}>
               間違えた問題はありません！✨
             </div>
           )}
@@ -604,7 +603,7 @@ export default function App() {
                     alignItems: "center",
                     gap: "12px",
                     padding: "11px 14px",
-                    background: "rgba(255,255,255,0.04)",
+                    background: "#ffffff",
                     border: `1px solid ${borderColor}`,
                     borderRadius: "10px",
                     cursor: "pointer",
@@ -615,8 +614,8 @@ export default function App() {
                     goToQuestion(q);
                     setScreen(SCREENS.QUIZ);
                   }}
-                  onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.08)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.04)"; }}
+                  onMouseEnter={e => { e.currentTarget.style.background = "#f0f0f0"; }}
+                  onMouseLeave={e => { e.currentTarget.style.background = "#ffffff"; }}
                 >
                   <span style={{
                     minWidth: "34px",
@@ -627,8 +626,8 @@ export default function App() {
                     justifyContent: "center",
                     fontSize: "13px",
                     fontWeight: "800",
-                    background: qp?.correct ? "rgba(0,201,167,0.2)" : qp?.answered ? "rgba(255,71,87,0.2)" : "rgba(100,200,255,0.1)",
-                    color: qp?.correct ? "#00c9a7" : qp?.answered ? "#ff4757" : "#64c8ff",
+                    background: qp?.correct ? "rgba(0,201,167,0.2)" : qp?.answered ? "rgba(255,71,87,0.2)" : "#e0e0e0",
+                    color: qp?.correct ? "#00875a" : qp?.answered ? "#cc0000" : "#1a7aff",
                     flexShrink: 0,
                   }}>
                     {globalIdx + 1}
@@ -636,11 +635,11 @@ export default function App() {
                   <div style={{ flex: 1, display: "flex", alignItems: "center", gap: "8px" }}>
                     {qp?.answered ? (
                       <>
-                        <span style={{ fontSize: "12px", color: "#00c9a7", fontWeight: "700", minWidth: "28px" }}>✓ {correctCount}</span>
-                        <span style={{ fontSize: "12px", color: "#ff4757", fontWeight: "700", minWidth: "28px" }}>✗ {wrongCount2}</span>
+                        <span style={{ fontSize: "12px", color: "#00875a", fontWeight: "700", minWidth: "28px" }}>✓ {correctCount}</span>
+                        <span style={{ fontSize: "12px", color: "#cc0000", fontWeight: "700", minWidth: "28px" }}>✗ {wrongCount2}</span>
                         <span style={{
                           fontSize: "12px", fontWeight: "800",
-                          color: accuracy === 100 ? "#00c9a7" : "#ffa500",
+                          color: accuracy === 100 ? "#00875a" : "#ffa500",
                           background: accuracy === 100 ? "rgba(0,201,167,0.1)" : "rgba(255,165,0,0.1)",
                           padding: "2px 8px", borderRadius: "20px",
                         }}>
@@ -648,10 +647,10 @@ export default function App() {
                         </span>
                       </>
                     ) : (
-                      <span style={{ fontSize: "12px", color: "#5a7a9a" }}>未回答</span>
+                      <span style={{ fontSize: "12px", color: "#888888" }}>未回答</span>
                     )}
                   </div>
-                  <span style={{ color: "#3a5a7a", fontSize: "18px" }}>›</span>
+                  <span style={{ color: "#aaaaaa", fontSize: "18px" }}>›</span>
                 </div>
               );
             })}
@@ -700,7 +699,7 @@ export default function App() {
             onClick={handleBack}>
             ← {randomMode ? "ホーム" : "一覧"}
           </button>
-          <div style={{ fontSize: "13px", color: randomMode ? "#F59E0B" : "#64c8ff", fontWeight: "700" }}>
+          <div style={{ fontSize: "13px", color: randomMode ? "#b45309" : "#1a7aff", fontWeight: "700" }}>
             {randomMode ? "🎲 ランダム" : `問題 ${globalIdx + 1} / ${globalAllQs.length}`}
           </div>
           <div style={{ width: "60px" }} />
@@ -712,9 +711,9 @@ export default function App() {
             position: "sticky", top: "57px", zIndex: 90,
             display: "flex", gap: "8px",
             padding: "8px 16px",
-            background: "rgba(10,10,26,0.95)",
-            borderBottom: "1px solid rgba(100,200,255,0.1)",
-            backdropFilter: "blur(10px)",
+            background: "#ffffff",
+            borderBottom: "1px solid #e0e0e0",
+            
           }}>
             <button
               style={{ ...styles.btn("secondary"), flex: 1, padding: "11px", fontSize: "14px" }}
@@ -733,11 +732,11 @@ export default function App() {
 
         <div style={styles.container}>
           <div style={styles.card}>
-            <div style={{ fontSize: "12px", color: "#64c8ff", marginBottom: "8px", fontWeight: "700", display: "flex", alignItems: "center", gap: "6px" }}>
+            <div style={{ fontSize: "12px", color: "#1a7aff", marginBottom: "8px", fontWeight: "700", display: "flex", alignItems: "center", gap: "6px" }}>
               <span>{cat?.icon}</span>
               <span>{cat?.name}</span>
             </div>
-            <div style={{ fontSize: "16px", fontWeight: "600", lineHeight: "1.7", color: "#e8f0fe" }}>
+            <div style={{ fontSize: "16px", fontWeight: "600", lineHeight: "1.7", color: "#111111" }}>
               {q.question}
             </div>
           </div>
@@ -767,7 +766,7 @@ export default function App() {
                     minWidth: "26px", height: "26px", borderRadius: "50%",
                     display: "flex", alignItems: "center", justifyContent: "center",
                     fontSize: "12px", fontWeight: "800",
-                    background: state === "correct" ? "#00c9a7" : state === "wrong" ? "#ff4757" : "rgba(255,255,255,0.08)",
+                    background: state === "correct" ? "#00875a" : state === "wrong" ? "#cc0000" : "#f0f0f0",
                     color: "#fff", flexShrink: 0,
                   }}>
                     {["A","B","C","D"][displayIdx]}
@@ -779,7 +778,7 @@ export default function App() {
           </div>
 
           {!isAnswered && (
-            <div style={{ textAlign: "center", color: "#5a7a9a", fontSize: "13px" }}>
+            <div style={{ textAlign: "center", color: "#888888", fontSize: "13px" }}>
               答えを選択してください
             </div>
           )}
@@ -788,18 +787,18 @@ export default function App() {
             <>
               <div style={{
                 ...styles.card,
-                borderColor: progress[q.id]?.correct ? "rgba(0,201,167,0.4)" : "rgba(255,71,87,0.4)",
-                background: progress[q.id]?.correct ? "rgba(0,201,167,0.06)" : "rgba(255,71,87,0.06)",
+                borderColor: progress[q.id]?.correct ? "#00875a" : "#cc0000",
+                background: progress[q.id]?.correct ? "#e6f9f4" : "#fff0f0",
                 textAlign: "center", padding: "20px",
               }}>
                 <div style={{ fontSize: "32px", marginBottom: "6px" }}>{progress[q.id]?.correct ? "🎉" : "📚"}</div>
-                <div style={{ fontSize: "18px", fontWeight: "800", color: progress[q.id]?.correct ? "#00c9a7" : "#ff4757" }}>
+                <div style={{ fontSize: "18px", fontWeight: "800", color: progress[q.id]?.correct ? "#00875a" : "#cc0000" }}>
                   {progress[q.id]?.correct ? "正解！" : "不正解"}
                 </div>
               </div>
               <div style={styles.card}>
                 <div style={styles.sectionTitle}>解説</div>
-                <div style={{ fontSize: "14px", lineHeight: "1.8", color: "#cce4ff" }}>
+                <div style={{ fontSize: "14px", lineHeight: "1.8", color: "#222222" }}>
                   {q.explanation}
                 </div>
               </div>
@@ -849,10 +848,10 @@ export default function App() {
             <div style={{ fontSize: "11px", letterSpacing: "0.3em", color: "#FFD700", fontWeight: "700", marginBottom: "16px", textTransform: "uppercase" }}>
               合格保証書
             </div>
-            <div style={{ fontSize: "13px", color: "#aac4e8", marginBottom: "20px", letterSpacing: "0.05em" }}>
+            <div style={{ fontSize: "13px", color: "#555555", marginBottom: "20px", letterSpacing: "0.05em" }}>
               Certificate of Achievement
             </div>
-            <div style={{ fontSize: "14px", color: "#e8f0fe", lineHeight: "2", marginBottom: "24px" }}>
+            <div style={{ fontSize: "14px", color: "#111111", lineHeight: "2", marginBottom: "24px" }}>
               あなたは情報セキュリティマネジメント試験<br />
               完全攻略アプリの全 <strong style={{ color: "#FFD700", fontSize: "20px" }}>160問</strong> に<br />
               正解しました。
@@ -878,10 +877,10 @@ export default function App() {
               ))}
             </div>
             <div style={{ borderTop: "1px solid rgba(255,215,0,0.2)", paddingTop: "20px" }}>
-              <div style={{ fontSize: "12px", color: "#6a90b8" }}>達成日</div>
+              <div style={{ fontSize: "12px", color: "#888888" }}>達成日</div>
               <div style={{ fontSize: "16px", fontWeight: "700", color: "#FFD700", marginTop: "4px" }}>{today}</div>
             </div>
-            <div style={{ marginTop: "20px", fontSize: "12px", color: "#5a7a9a" }}>
+            <div style={{ marginTop: "20px", fontSize: "12px", color: "#888888" }}>
               🎓 G検定本番でも全力を発揮してください！
             </div>
           </div>
